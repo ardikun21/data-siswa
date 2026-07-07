@@ -3,323 +3,616 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Guru - Pendataan Siswa</title>
+    <title>GuruPro - Dashboard Administrasi Kelas Modern</title>
+    <!-- Menggunakan font inter agar tampilan elegan -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #2b6cb0;
-            --primary-hover: #1a528d;
-            --background: #f7fafc;
-            --surface: #ffffff;
-            --text: #2d3748;
+            --bg-app: #f8fafc;
+            --sidebar-bg: #ffffff;
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
             --border: #e2e8f0;
+            --radius: 12px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         body {
-            background-color: var(--background);
-            color: var(--text);
-            padding: 20px;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
+        /* Layout Sidebar Kiri */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 15px;
+            text-align: left;
+            width: 100%;
+            margin-bottom: 8px;
+            transition: all 0.2s;
+        }
+
+        .menu-btn:hover, .menu-btn.active {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+
+        /* Konten Utama */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 40px;
+        }
+
+        @media (max-width: 992px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; padding: 16px; }
+            .main-content { margin-left: 0; padding: 20px; }
+            .menu-container { display: flex; flex-wrap: wrap; gap: 8px; }
+            .menu-btn { width: auto; margin-bottom: 0; }
         }
 
         header {
-            margin-bottom: 30px;
-            text-align: center;
+            margin-bottom: 32px;
         }
 
-        header h1 {
-            color: var(--primary);
-            margin-bottom: 5px;
+        header h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+        header p { color: var(--text-muted); font-size: 15px; }
+
+        /* Widgets / Ringkasan */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
         }
 
-        .main-layout {
+        .widget-card {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .widget-card h4 { font-size: 14px; color: var(--text-muted); font-weight: 500; margin-bottom: 8px; }
+        .widget-card p { font-size: 28px; font-weight: 700; color: var(--text-main); }
+
+        /* Form & Tabel Workspace */
+        .workspace-grid {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            gap: 20px;
+            gap: 24px;
         }
 
-        @media (max-width: 768px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 1200px) {
+            .workspace-grid { grid-template-columns: 1fr; }
         }
 
-        .card {
-            background: var(--surface);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        .panel {
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius);
             border: 1px solid var(--border);
         }
 
-        .card h3 {
-            margin-bottom: 15px;
-            color: var(--primary);
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 5px;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
+        .panel-title {
+            font-size: 18px;
             font-weight: 600;
-            font-size: 14px;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 5px;
-            outline: none;
-        }
-
-        .form-group input:focus, .form-group select:focus {
-            border-color: var(--primary);
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            text-align: left;
-        }
-
-        th, td {
-            padding: 12px;
-            border-bottom: 1px solid var(--border);
-            font-size: 14px;
-        }
-
-        th {
-            background-color: #edf2f7;
-            color: var(--text);
-        }
-
-        .btn-delete {
-            background-color: #e53e3e;
-            padding: 5px 10px;
-            font-size: 12px;
-            width: auto;
-        }
-
-        .btn-delete:hover {
-            background-color: #c53030;
-        }
-
-        .stats {
-            display: flex;
-            gap: 15px;
             margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .stat-box {
-            flex: 1;
-            background: var(--surface);
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            border: 1px solid var(--border);
+        /* Form elements */
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 11px 14px; border: 1px solid var(--border);
+            border-radius: 8px; outline: none; font-size: 14px; background: #f8fafc;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); background: #fff; }
+
+        /* UI Utilities */
+        .btn {
+            padding: 10px 18px; font-weight: 600; font-size: 14px; border-radius: 8px;
+            cursor: pointer; border: none; transition: background 0.2s; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-full { width: 100%; justify-content: center; }
+
+        /* Search & Actions Bar */
+        .table-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .search-input {
+            flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
         }
 
-        .stat-box h4 {
-            font-size: 14px;
-            color: #718096;
-        }
+        /* Tables */
+        .table-wrap { overflow-x: auto; width: 100%; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        th { background: #f8fafc; font-weight: 600; color: #475569; }
+        tr:hover td { background: #fcfdfe; }
 
-        .stat-box p {
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--primary);
+        /* Badges & Status */
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-warning { background: #fef3c7; color: #92400e; }
+        .badge-info { background: #e0f2fe; color: #075985; }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <h1>Aplikasi Data Kelas</h1>
-        <p>Kelola data siswa, absensi, dan keperluan administrasi dengan mudah.</p>
-    </header>
-
-    <div class="stats">
-        <div class="stat-box">
-            <h4>Total Siswa</h4>
-            <p id="totalSiswa">0</p>
-        </div>
-        <div class="stat-box">
-            <h4>Laki-laki</h4>
-            <p id="totalLaki">0</p>
-        </div>
-        <div class="stat-box">
-            <h4>Perempuan</h4>
-            <p id="totalPerempuan">0</p>
+    <!-- SIDEBAR KIRI -->
+    <div class="sidebar">
+        <div class="logo">🏫 GuruPro <span style="font-size:12px; background:#eff6ff; padding:2px 6px; border-radius:4px;">v3.0</span></div>
+        <div class="menu-container">
+            <button class="menu-btn active" onclick="switchTab('tab-dashboard')">📊 Ringkasan</button>
+            <button class="menu-btn" onclick="switchTab('tab-siswa')">📂 Data Siswa</button>
+            <button class="menu-btn" onclick="switchTab('tab-absensi')">📅 Absensi Kelas</button>
+            <button class="menu-btn" onclick="switchTab('tab-nilai')">📝 Rekap Nilai KKM</button>
         </div>
     </div>
 
-    <div class="main-layout">
-        <div class="card">
-            <h3>Input Data Siswa</h3>
-            <form id="studentForm">
-                <div class="form-group">
-                    <label for="nisn">NISN</label>
-                    <input type="text" id="nisn" placeholder="Contoh: 0012345" required>
-                </div>
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input type="text" id="nama" placeholder="Nama siswa" required>
-                </div>
-                <div class="form-group">
-                    <label for="gender">Jenis Kelamin</label>
-                    <select id="gender" required>
-                        <option value="">-- Pilih --</option>
-                        <option value="Laki-laki">Laki-laki</option>
-                        <option value="Perempuan">Perempuan</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="keperluan">Status Keperluan (SPP/Buku/dll)</label>
-                    <select id="keperluan">
-                        <option value="Lunas">Lunas</option>
-                        <option value="Belum Lunas">Belum Lunas</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="catatan">Catatan Tambahan</label>
-                    <input type="text" id="catatan" placeholder="Keterangan tambahan">
-                </div>
-                <button type="submit">Tambah Siswa</button>
-            </form>
-        </div>
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+        <header>
+            <h1 id="page-title">Ringkasan Kelas</h1>
+            <p id="page-subtitle">Analisis kilat performa akademik dan kehadiran siswa.</p>
+        </header>
 
-        <div class="card">
-            <h3>Daftar Siswa</h3>
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>NISN</th>
-                            <th>Nama</th>
-                            <th>L/P</th>
-                            <th>Keperluan</th>
-                            <th>Catatan</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentTableBody">
-                        </tbody>
-                </table>
+        <!-- WIDGETS STATISTIK GLOBAL -->
+        <div class="widgets-grid">
+            <div class="widget-card">
+                <h4>Total Siswa Terdata</h4>
+                <p id="widget-total-siswa">0</p>
+            </div>
+            <div class="widget-card">
+                <h4>Rata-rata Nilai Kelas</h4>
+                <p id="widget-rata-nilai">0.0</p>
+            </div>
+            <div class="widget-card">
+                <h4>Kehadiran Hari Ini</h4>
+                <p id="widget-hadir-hari-ini">0%</p>
             </div>
         </div>
+
+        <!-- ================= TAB: DASHBOARD ================= -->
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="panel">
+                <div class="panel-title">💡 Panduan Cepat Penggunaan Dashboard</div>
+                <p style="color: var(--text-muted); line-height: 1.6; font-size: 15px;">
+                    Selamat datang di <strong>GuruPro</strong>! Untuk memulai administrasi kelas, ikuti langkah berikut:<br><br>
+                    1. Masuk ke menu <strong>📂 Data Siswa</strong> untuk mendaftarkan nama anak didik Anda.<br>
+                    2. Lakukan presensi setiap hari di menu <strong>📅 Absensi Kelas</strong> (otomatis terkunci per tanggal).<br>
+                    3. Berikan penilaian berkala di menu <strong>📝 Rekap Nilai KKM</strong> untuk melihat grafik ketuntasan (Kriteria Ketuntasan Minimal diatur di angka <strong>75</strong>).
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= TAB: DATA SISWA ================= -->
+        <div id="tab-siswa" class="tab-content">
+            <div class="workspace-grid">
+                <div class="panel">
+                    <div class="panel-title" id="form-siswa-title">Tambah Siswa</div>
+                    <form id="form-siswa">
+                        <input type="hidden" id="edit-siswa-id">
+                        <div class="form-group">
+                            <label>NISN</label>
+                            <input type="text" id="siswa-nisn" required placeholder="Contoh: 0042152">
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="siswa-nama" required placeholder="Masukkan nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis Kelamin</label>
+                            <select id="siswa-gender" required>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="btn-save-siswa">Simpan Data</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">Daftar Master Siswa</div>
+                    <div class="table-actions">
+                        <input type="text" class="search-input" id="search-siswa" placeholder="🔍 Cari nama siswa..." oninput="renderSiswa()">
+                        <button class="btn btn-success" onclick="exportToCSV('siswa')">📥 Excel (CSV)</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>NISN</th><th>Nama</th><th>L/P</th><th style="width:120px;">Aksi</th></tr>
+                            </thead>
+                            <tbody id="table-siswa-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TAB: ABSENSI ================= -->
+        <div id="tab-absensi" class="tab-content">
+            <div class="panel">
+                <div class="panel-title">Lembar Presensi Digital</div>
+                <div class="table-actions" style="max-width: 400px;">
+                    <input type="date" class="search-input" id="absen-date" onchange="renderAbsensi()">
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Nama Siswa</th><th>Opsi Status Kehadiran</th></tr>
+                        </thead>
+                        <tbody id="table-absen-body"></tbody>
+                    </table>
+                </div>
+                <button class="btn btn-primary" style="margin-top:20px;" onclick="saveAbsensi()">💾 Amankan & Simpan Absensi</button>
+            </div>
+        </div>
+
+        <!-- ================= TAB: NILAI ================= -->
+        <div id="tab-nilai" class="tab-content">
+            <div class="workspace-grid">
+                <div class="panel">
+                    <div class="panel-title">Input Nilai Tugas/Ujian</div>
+                    <form id="form-nilai">
+                        <div class="form-group">
+                            <label>Pilih Siswa</label>
+                            <select id="nilai-siswa-id" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Komponen Penilaian</label>
+                            <input type="text" id="nilai-tugas" required placeholder="Contoh: Ulangan Harian 1, UTS, UAS">
+                        </div>
+                        <div class="form-group">
+                            <label>Perolehan Skor (0 - 100)</label>
+                            <input type="number" id="nilai-skor" min="0" max="100" required placeholder="80">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Catat Nilai</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">Buku Nilai (KKM: 75)</div>
+                    <div class="table-actions">
+                        <input type="text" class="search-input" id="search-nilai" placeholder="🔍 Cari tugas atau nama..." oninput="renderNilai()">
+                        <button class="btn btn-success" onclick="exportToCSV('nilai')">📥 Eksport Nilai</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Nama Siswa</th><th>Tugas</th><th>Skor</th><th>Status</th><th style="width:70px;">Aksi</th></tr>
+                            </thead>
+                            <tbody id="table-nilai-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
-</div>
 
-<script>
-    // Inisialisasi data dari LocalStorage atau buat array kosong jika belum ada
-    let students = JSON.parse(localStorage.getItem('students')) || [];
+    <!-- CORE SCRIPT ENGINE -->
+    <script>
+        // Database terenkapsulasi di LocalStorage
+        let dbSiswa = JSON.parse(localStorage.getItem('gp_siswa')) || [];
+        let dbAbsen = JSON.parse(localStorage.getItem('gp_absen')) || {};
+        let dbNilai = JSON.parse(localStorage.getItem('gp_nilai')) || [];
 
-    const form = document.getElementById('studentForm');
-    const tableBody = document.getElementById('studentTableBody');
+        // Set tanggal hari ini default
+        document.getElementById('absen-date').valueAsDate = new Date();
 
-    // Fungsi untuk memperbarui tampilan tabel dan statistik
-    function updateUI() {
-        tableBody.innerHTML = '';
-        
-        let laki = 0;
-        let perempuan = 0;
+        // Navigasi Tab Modern
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
 
-        students.forEach((student, index) => {
-            if(student.gender === 'Laki-laki') laki++;
-            if(student.gender === 'Perempuan') perempuan++;
+            // Set titles dinamis
+            const titles = {
+                'tab-dashboard': ['Ringkasan Kelas', 'Analisis kilat performa akademik dan kehadiran siswa.'],
+                'tab-siswa': ['Manajemen Data Siswa', 'Kelola pendaftaran murid, edit profil, dan ekspor data.'],
+                'tab-absensi': ['Pencatatan Absensi', 'Pilih tanggal kalender untuk mengunci absensi kelas.'],
+                'tab-nilai': ['Buku Nilai Siswa', 'Pantau perkembangan skor ujian siswa berdasarkan ambang batas KKM.']
+            };
+            document.getElementById('page-title').innerText = titles[tabId][0];
+            document.getElementById('page-subtitle').innerText = titles[tabId][1];
 
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${student.nisn}</td>
-                <td><strong>${student.nama}</strong></td>
-                <td>${student.gender === 'Laki-laki' ? 'L' : 'P'}</td>
-                <td>
-                    <span style="color: ${student.keperluan === 'Lunas' ? '#38a169' : '#e53e3e'}; font-weight: bold;">
-                        ${student.keperluan}
-                    </span>
-                </td>
-                <td>${student.catatan || '-'}</td>
-                <td><button class="btn-delete" onclick="deleteStudent(${index})">Hapus</button></td>
-            `;
-            tableBody.appendChild(row);
+            // Auto reload data pendukung
+            initDataLoad();
+        }
+
+        function initDataLoad() {
+            renderSiswa();
+            renderAbsensi();
+            renderNilai();
+            populateSiswaDropdown();
+            hitungStatistikGlobal();
+        }
+
+        // hitung metrik dashboard
+        function hitungStatistikGlobal() {
+            document.getElementById('widget-total-siswa').innerText = dbSiswa.length;
+            
+            // Hitung rata-rata nilai
+            if(dbNilai.length > 0) {
+                let total = dbNilai.reduce((acc, curr) => acc + parseFloat(curr.skor), 0);
+                document.getElementById('widget-rata-nilai').innerText = (total / dbNilai.length).toFixed(1);
+            } else {
+                document.getElementById('widget-rata-nilai').innerText = "0.0";
+            }
+
+            // Hitung kehadiran hari ini
+            let tglHariIni = document.getElementById('absen-date').value;
+            let absenHariIni = dbAbsen[tglHariIni];
+            if(absenHariIni && dbSiswa.length > 0) {
+                let jmlHadir = Object.values(absenHariIni).filter(v => v === 'Hadir').length;
+                let persen = (jmlHadir / dbSiswa.length) * 100;
+                document.getElementById('widget-hadir-hari-ini').innerText = Math.round(persen) + "%";
+            } else {
+                document.getElementById('widget-hadir-hari-ini').innerText = "0%";
+            }
+        }
+
+        // ================= ENGINE: DATA SISWA =================
+        document.getElementById('form-siswa').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let id = document.getElementById('edit-siswa-id').value;
+            let nisn = document.getElementById('siswa-nisn').value;
+            let nama = document.getElementById('siswa-nama').value;
+            let gender = document.getElementById('siswa-gender').value;
+
+            if(id) {
+                // Mode Edit
+                let indeks = dbSiswa.findIndex(s => s.id === id);
+                dbSiswa[indeks] = { id, nisn, nama, gender };
+                document.getElementById('edit-siswa-id').value = '';
+                document.getElementById('form-siswa-title').innerText = "Tambah Siswa";
+            } else {
+                // Mode Baru
+                dbSiswa.push({ id: Date.now().toString(), nisn, nama, gender });
+            }
+            
+            localStorage.setItem('gp_siswa', JSON.stringify(dbSiswa));
+            this.reset();
+            initDataLoad();
         });
 
-        // Update Counter Box
-        document.getElementById('totalSiswa').innerText = students.length;
-        document.getElementById('totalLaki').innerText = laki;
-        document.getElementById('totalPerempuan').innerText = perempuan;
+        function renderSiswa() {
+            let keyword = document.getElementById('search-siswa').value.toLowerCase();
+            let tbody = document.getElementById('table-siswa-body');
+            tbody.innerHTML = '';
 
-        // Simpan perubahan ke LocalStorage
-        localStorage.setItem('students', JSON.stringify(students));
-    }
+            let filtered = dbSiswa.filter(s => s.nama.toLowerCase().includes(keyword) || s.nisn.includes(keyword));
 
-    // Event Handler saat form dikirim
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
+            if(filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Tidak ada data murid.</td></tr>';
+                return;
+            }
 
-        const newStudent = {
-            nisn: document.getElementById('nisn').value,
-            nama: document.getElementById('nama').value,
-            gender: document.getElementById('gender').value,
-            keperluan: document.getElementById('keperluan').value,
-            catatan: document.getElementById('catatan').value
-        };
-
-        students.push(newStudent);
-        updateUI();
-        form.reset(); // Kosongkan form kembali
-    });
-
-    // Fungsi untuk menghapus data siswa
-    function deleteStudent(index) {
-        if(confirm("Apakah Anda yakin ingin menghapus data siswa ini?")) {
-            students.splice(index, 1);
-            updateUI();
+            filtered.forEach(s => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${s.nisn}</td>
+                    <td><strong>${s.nama}</strong></td>
+                    <td>${s.gender == 'Laki-laki' ? 'L' : 'P'}</td>
+                    <td>
+                        <button class="btn btn-primary" style="padding:4px 8px; font-size:12px;" onclick="editSiswa('${s.id}')">Edit</button>
+                        <button class="btn btn-danger" style="padding:4px 8px; font-size:12px;" onclick="hapusSiswa('${s.id}')">Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
         }
-    }
 
-    // Jalankan pembaruan UI saat pertama kali web dibuka
-    updateUI();
-</script>
+        function editSiswa(id) {
+            let s = dbSiswa.find(x => x.id === id);
+            document.getElementById('edit-siswa-id').value = s.id;
+            document.getElementById('siswa-nisn').value = s.nisn;
+            document.getElementById('siswa-nama').value = s.nama;
+            document.getElementById('siswa-gender').value = s.gender;
+            document.getElementById('form-siswa-title').innerText = "Edit Data Siswa";
+        }
 
+        function hapusSiswa(id) {
+            if(confirm("Hapus siswa ini dari database kelas?")) {
+                dbSiswa = dbSiswa.filter(x => x.id !== id);
+                dbNilai = dbNilai.filter(n => n.siswaId !== id);
+                localStorage.setItem('gp_siswa', JSON.stringify(dbSiswa));
+                localStorage.setItem('gp_nilai', JSON.stringify(dbNilai));
+                initDataLoad();
+            }
+        }
+
+        // ================= ENGINE: ABSENSI =================
+        function renderAbsensi() {
+            let tgl = document.getElementById('absen-date').value;
+            let tbody = document.getElementById('table-absen-body');
+            tbody.innerHTML = '';
+
+            if(dbSiswa.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;">Daftarkan siswa terlebih dahulu di menu Data Siswa.</td></tr>';
+                return;
+            }
+
+            let rekamanHariIni = dbAbsen[tgl] || {};
+
+            dbSiswa.forEach(s => {
+                let statusAktif = rekamanHariIni[s.id] || 'Hadir';
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${s.nama}</strong></td>
+                    <td>
+                        <select id="absen-status-${s.id}" style="width:140px; padding:6px;">
+                            <option value="Hadir" ${statusAktif==='Hadir'?'selected':''}>🟢 Hadir</option>
+                            <option value="Sakit" ${statusAktif==='Sakit'?'selected':''}>🟡 Sakit</option>
+                            <option value="Izin" ${statusAktif==='Izin'?'selected':''}>🔵 Izin</option>
+                            <option value="Alfa" ${statusAktif==='Alfa'?'selected':''}>🔴 Alfa</option>
+                        </select>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveAbsensi() {
+            let tgl = document.getElementById('absen-date').value;
+            if(!dbAbsen[tgl]) dbAbsen[tgl] = {};
+
+            dbSiswa.forEach(s => {
+                let val = document.getElementById(`absen-status-${s.id}`).value;
+                dbAbsen[tgl][s.id] = val;
+            });
+
+            localStorage.setItem('gp_absen', JSON.stringify(dbAbsen));
+            alert("Presensi berhasil diarsipkan!");
+            hitungStatistikGlobal();
+        }
+
+        // ================= ENGINE: NILAI (KKM) =================
+        function populateSiswaDropdown() {
+            let sel = document.getElementById('nilai-siswa-id');
+            sel.innerHTML = '<option value="">-- Pilih Siswa --</option>';
+            dbSiswa.forEach(s => {
+                sel.innerHTML += `<option value="${s.id}">${s.nama}</option>`;
+            });
+        }
+
+        document.getElementById('form-nilai').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let siswaId = document.getElementById('nilai-siswa-id').value;
+            let siswaObj = dbSiswa.find(s => s.id === siswaId);
+            let tugas = document.getElementById('nilai-tugas').value;
+            let skor = document.getElementById('nilai-skor').value;
+
+            dbNilai.push({
+                id: Date.now().toString(),
+                siswaId,
+                namaSiswa: siswaObj ? siswaObj.nama : 'Unknown',
+                tugas,
+                skor: parseFloat(skor)
+            });
+
+            localStorage.setItem('gp_nilai', JSON.stringify(dbNilai));
+            this.reset();
+            initDataLoad();
+        });
+
+        function renderNilai() {
+            let keyword = document.getElementById('search-nilai').value.toLowerCase();
+            let tbody = document.getElementById('table-nilai-body');
+            tbody.innerHTML = '';
+
+            let filtered = dbNilai.filter(n => n.namaSiswa.toLowerCase().includes(keyword) || n.tugas.toLowerCase().includes(keyword));
+
+            filtered.forEach(n => {
+                let tuntas = n.skor >= 75;
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${n.namaSiswa}</strong></td>
+                    <td>${n.tugas}</td>
+                    <td><strong style="color:${tuntas?'var(--success)':'var(--danger)'}">${n.skor}</strong></td>
+                    <td><span class="badge ${tuntas?'badge-success':'badge-danger'}">${tuntas?'Tuntas':'Remedial'}</span></td>
+                    <td><button class="btn btn-danger" style="padding:4px 8px; font-size:12px;" onclick="hapusNilai('${n.id}')">Hapus</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function hapusNilai(id) {
+            if(confirm("Hapus rekam nilai ini?")) {
+                dbNilai = dbNilai.filter(x => x.id !== id);
+                localStorage.setItem('gp_nilai', JSON.stringify(dbNilai));
+                initDataLoad();
+            }
+        }
+
+        // ================= ENGINE: EKSPOR EXCEL (CSV) =================
+        function exportToCSV(tipe) {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            if (tipe === 'siswa') {
+                csvContent += "NISN,Nama,Gender\n";
+                dbSiswa.forEach(s => { csvContent += `${s.nisn},${s.nama},${s.gender}\n`; });
+            } else if (tipe === 'nilai') {
+                csvContent += "Nama Siswa,Komponen Tugas,Skor,Status KKM\n";
+                dbNilai.forEach(n => { csvContent += `${n.namaSiswa},${n.tugas},${n.skor},${n.skor >= 75 ? 'Tuntas':'Remedial'}\n`; });
+            }
+            
+            let encodedUri = encodeURI(csvContent);
+            let link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Rekap_${tipe}_GuruPro.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Bootstrapping awal
+        initDataLoad();
+    </script>
 </body>
 </html>
