@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guru - Pendataan Siswa</title>
+    <style>
+        :root {
+            --primary: #2b6cb0;
+            --primary-hover: #1a528d;
+            --background: #f7fafc;
+            --surface: #ffffff;
+            --text: #2d3748;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--text);
+        }
+
+        .btn-delete {
+            background-color: #e53e3e;
+            padding: 5px 10px;
+            font-size: 12px;
+            width: auto;
+        }
+
+        .btn-delete:hover {
+            background-color: #c53030;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: var(--surface);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid var(--border);
+        }
+
+        .stat-box h4 {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .stat-box p {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Aplikasi Data Kelas</h1>
+        <p>Kelola data siswa, absensi, dan keperluan administrasi dengan mudah.</p>
+    </header>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h4>Total Siswa</h4>
+            <p id="totalSiswa">0</p>
+        </div>
+        <div class="stat-box">
+            <h4>Laki-laki</h4>
+            <p id="totalLaki">0</p>
+        </div>
+        <div class="stat-box">
+            <h4>Perempuan</h4>
+            <p id="totalPerempuan">0</p>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="card">
+            <h3>Input Data Siswa</h3>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="nisn">NISN</label>
+                    <input type="text" id="nisn" placeholder="Contoh: 0012345" required>
+                </div>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Nama siswa" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">Jenis Kelamin</label>
+                    <select id="gender" required>
+                        <option value="">-- Pilih --</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="keperluan">Status Keperluan (SPP/Buku/dll)</label>
+                    <select id="keperluan">
+                        <option value="Lunas">Lunas</option>
+                        <option value="Belum Lunas">Belum Lunas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="catatan">Catatan Tambahan</label>
+                    <input type="text" id="catatan" placeholder="Keterangan tambahan">
+                </div>
+                <button type="submit">Tambah Siswa</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Daftar Siswa</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NISN</th>
+                            <th>Nama</th>
+                            <th>L/P</th>
+                            <th>Keperluan</th>
+                            <th>Catatan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Inisialisasi data dari LocalStorage atau buat array kosong jika belum ada
+    let students = JSON.parse(localStorage.getItem('students')) || [];
+
+    const form = document.getElementById('studentForm');
+    const tableBody = document.getElementById('studentTableBody');
+
+    // Fungsi untuk memperbarui tampilan tabel dan statistik
+    function updateUI() {
+        tableBody.innerHTML = '';
+        
+        let laki = 0;
+        let perempuan = 0;
+
+        students.forEach((student, index) => {
+            if(student.gender === 'Laki-laki') laki++;
+            if(student.gender === 'Perempuan') perempuan++;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${student.nisn}</td>
+                <td><strong>${student.nama}</strong></td>
+                <td>${student.gender === 'Laki-laki' ? 'L' : 'P'}</td>
+                <td>
+                    <span style="color: ${student.keperluan === 'Lunas' ? '#38a169' : '#e53e3e'}; font-weight: bold;">
+                        ${student.keperluan}
+                    </span>
+                </td>
+                <td>${student.catatan || '-'}</td>
+                <td><button class="btn-delete" onclick="deleteStudent(${index})">Hapus</button></td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Update Counter Box
+        document.getElementById('totalSiswa').innerText = students.length;
+        document.getElementById('totalLaki').innerText = laki;
+        document.getElementById('totalPerempuan').innerText = perempuan;
+
+        // Simpan perubahan ke LocalStorage
+        localStorage.setItem('students', JSON.stringify(students));
+    }
+
+    // Event Handler saat form dikirim
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const newStudent = {
+            nisn: document.getElementById('nisn').value,
+            nama: document.getElementById('nama').value,
+            gender: document.getElementById('gender').value,
+            keperluan: document.getElementById('keperluan').value,
+            catatan: document.getElementById('catatan').value
+        };
+
+        students.push(newStudent);
+        updateUI();
+        form.reset(); // Kosongkan form kembali
+    });
+
+    // Fungsi untuk menghapus data siswa
+    function deleteStudent(index) {
+        if(confirm("Apakah Anda yakin ingin menghapus data siswa ini?")) {
+            students.splice(index, 1);
+            updateUI();
+        }
+    }
+
+    // Jalankan pembaruan UI saat pertama kali web dibuka
+    updateUI();
+</script>
+
+</body>
+</html>
